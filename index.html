@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房地产市场三周期叠加下行分析 | Triple-Cycle Superposition</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Cycle Chart Logo">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+          <circle cx="16" cy="16" r="9" stroke="var(--color-kitchin)" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="16" cy="16" r="5" stroke="var(--color-juglar)" stroke-width="2"/>
+          <path d="M4 16 Q16 4 28 16 Q16 28 4 16" stroke="var(--color-kondratiev)" stroke-width="1.5" fill="none" opacity="0.6"/>
+        </svg>
+        <div>
+          <h1 class="site-title">房地产市场三周期叠加下行</h1>
+          <p class="site-subtitle">Triple-Cycle Superposition Downturn · 2000–2035</p>
+        </div>
+      </div>
+      <button data-theme-toggle aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Summary -->
+    <section class="kpi-section">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-kitchin">
+          <div class="kpi-label">基钦周期 Kitchin</div>
+          <div class="kpi-value">28.9</div>
+          <div class="kpi-unit">月 · 广义去化周期峰值</div>
+          <div class="kpi-delta negative">3-5年库存周期</div>
+        </div>
+        <div class="kpi-card kpi-juglar">
+          <div class="kpi-label">朱格拉周期 Juglar</div>
+          <div class="kpi-value">-17.2%</div>
+          <div class="kpi-unit">2025年房地产开发投资增速</div>
+          <div class="kpi-delta negative">7-10年固定资产投资周期</div>
+        </div>
+        <div class="kpi-card kpi-kondratiev">
+          <div class="kpi-label">康波周期 Kondratiev</div>
+          <div class="kpi-value">1.60%</div>
+          <div class="kpi-unit">10年期国债收益率历史低点</div>
+          <div class="kpi-delta negative">50-60年长波周期</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cycle Navigation Tabs -->
+    <nav class="cycle-nav">
+      <button class="cycle-tab active" data-cycle="overview">周期叠加总览</button>
+      <button class="cycle-tab" data-cycle="kitchin">基钦周期<span class="tab-badge">3-5Y</span></button>
+      <button class="cycle-tab" data-cycle="juglar">朱格拉周期<span class="tab-badge">7-10Y</span></button>
+      <button class="cycle-tab" data-cycle="kondratiev">康波周期<span class="tab-badge">50-60Y</span></button>
+      <button class="cycle-tab tab-outlook" data-cycle="outlook">形势研判<span class="tab-badge">展望</span></button>
+    </nav>
+
+    <!-- Panel: Overview -->
+    <section class="panel active" id="panel-overview">
+      <div class="panel-header">
+        <h2>三周期叠加总览</h2>
+        <p class="panel-desc">基钦（库存）、朱格拉（资本开支）、康波（技术与制度）三重周期在2021年后同步进入下行通道，形成罕见的叠加下行态势。</p>
+      </div>
+      <div class="chart-container chart-wide">
+        <canvas id="chart-overview"></canvas>
+      </div>
+      <div class="chart-container chart-wide" style="margin-top:var(--space-6);">
+        <canvas id="chart-overview-rates"></canvas>
+      </div>
+      <div class="insight-box">
+        <h3>核心发现</h3>
+        <ul>
+          <li><strong>基钦短周期：</strong>新房去化周期从2017年的~11个月飙升至2024年6月的28.9个月（广义），创历史新高。新开工面积自2019年峰值2,272百万㎡暴跌至2025年588百万㎡，降幅达-74%。</li>
+          <li><strong>朱格拉中周期：</strong>固定资产投资增速从2003年峰值27.7%降至2025年的-3.8%（1989年以来首次负增长）。房地产开发投资连续4年负增长，但制造业投资保持正增长，标志着"地产→制造"的结构性转换。</li>
+          <li><strong>康波长周期：</strong>人口于2021年达峰（14.12亿），此后持续下降。10年期国债收益率从2007年峰值4.8%降至2025年1月历史低点1.60%。R&D/GDP从1.0%升至2.80%，标志新一轮技术周期萌芽。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Panel: Kitchin -->
+    <section class="panel" id="panel-kitchin">
+      <div class="panel-header">
+        <h2>基钦周期（Kitchin Cycle）· 3-5年库存周期</h2>
+        <p class="panel-desc">新房库存压力：十三五、十四五期间大规模供给形成的库存压力。新房去化周期已攀升至约28个月。数据来源：国家统计局、易居研究院、克而瑞。</p>
+      </div>
+
+      <!-- Theory Section -->
+      <div class="theory-section">
+        <button class="theory-toggle" aria-expanded="false">
+          <span class="theory-toggle-icon">▶</span>
+          <span>理论基础：什么是基钦周期？</span>
+        </button>
+        <div class="theory-content" hidden>
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>理论溯源</h4>
+              <p>基钦周期由英国统计学家约瑟夫·基钦（Joseph Kitchin）于1923年正式提出，通过分析1890–1922年间英美两国银行票据清算量、批发价格及利率数据，发现经济波动中存在一个平均约40个月（约3.3年）的短周期——即"库存周期"。一个标准的朱格拉周期通常包含2–3个完整的基钦周期。</p>
+              <cite><a href="https://www.jstor.org/stable/1927031" target="_blank" rel="noopener">Kitchin, 1923, JSTOR</a></cite>
+            </div>
+            <div class="theory-card">
+              <h4>核心机制</h4>
+              <p>基钦周期的核心驱动力是<strong>企业库存的积累与去化</strong>，本质是信息传递时滞（time lag）在供需之间造成的系统性错配。完整周期分为四阶段：</p>
+              <ol class="theory-steps">
+                <li><strong>被动去库存：</strong>需求上升，库存被动下降</li>
+                <li><strong>主动补库存：</strong>企业主动扩产，库存快速积累</li>
+                <li><strong>被动补库存：</strong>需求放缓，生产惯性致库存堆积</li>
+                <li><strong>主动去库存：</strong>需求转弱，企业压缩产能</li>
+              </ol>
+              <p>1998–2020年间中国共经历6个完整库存周期，平均时长42.5个月，与基钦发现的40个月高度一致。</p>
+              <cite><a href="https://finance.sina.com.cn/jjxw/2023-09-11/doc-imzmhxvp0839482.shtml" target="_blank" rel="noopener">新浪财经, 2023</a></cite>
+            </div>
+            <div class="theory-card">
+              <h4>房地产中的基钦周期</h4>
+              <p>在房地产行业，基钦周期表现为<strong>新开工→施工→竣工→销售→库存积累→去库存</strong>的完整链条。中国独有的"去化周期"概念正是基钦周期在房地产领域的具体化表达，通常以"待售面积÷月均销售速度"来衡量，合理水平在12–18个月以内。</p>
+              <p>2024年末全国待售商品房面积达7.53亿㎡，住宅待售面积同比上升16.2%，远超合理水平。</p>
+              <cite><a href="https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958446.html" target="_blank" rel="noopener">国家统计局, 2025</a></cite>
+            </div>
+          </div>
+          <div class="theory-indicators">
+            <h4>关键观测指标</h4>
+            <table class="theory-table">
+              <thead><tr><th>指标类别</th><th>代表性指标</th><th>周期含义</th></tr></thead>
+              <tbody>
+                <tr><td>库存水平</td><td>产成品存货同比、PMI库存分项</td><td>周期阶段划分核心</td></tr>
+                <tr><td>生产量</td><td>工业增加值、PMI产出指数</td><td>供给端动能</td></tr>
+                <tr><td>批发价格</td><td>PPI（出厂价格指数）</td><td>需求景气先行指标</td></tr>
+                <tr><td>资金面</td><td>社融增速、Shibor 3M</td><td>货币与实体周期联动</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-container">
+          <canvas id="chart-kitchin-starts"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-kitchin-destocking"></canvas>
+        </div>
+      </div>
+      <div class="chart-container chart-wide" style="margin-top:var(--space-6);">
+        <canvas id="chart-kitchin-spread"></canvas>
+      </div>
+
+      <!-- China Macro Correlation Analysis -->
+      <div class="analysis-section">
+        <h3>基钦周期与中国宏观经济关联分析</h3>
+        <div class="analysis-timeline">
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">第一阶段</span>
+              <span class="phase-years">2000–2007</span>
+            </div>
+            <h4>WTO入世驱动的出口繁荣</h4>
+            <p>2001年加入WTO后，出口制造业爆发式增长带动城镇化快速推进。库存周期整体处于主动补库状态：城市人口持续净流入，住房需求远超供给，去化周期维持在10个月以内。商品房销售面积年均增速约25%–30%，新开工面积从2.7亿㎡扩张至7.6亿㎡。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-peak">
+              <span class="phase-tag">第二阶段</span>
+              <span class="phase-years">2008–2013</span>
+            </div>
+            <h4>四万亿刺激与库存积累</h4>
+            <p>2008年全球金融危机后，4万亿刺激计划人为加速补库——正常去库周期被打断。2009–2012年全国新开工年均增幅近20%，土地出让金从约1万亿飙升至3.15万亿。到2014年，三四线城市库存去化周期普遍超过24个月，"鬼城"现象广泛曝光。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-policy">
+              <span class="phase-tag">第三阶段</span>
+              <span class="phase-years">2014–2016</span>
+            </div>
+            <h4>第一轮全国性去库存——棚改货币化</h4>
+            <p>国家推行棚改货币化安置政策，通过PSL资金引导居民购买存量商品房。本质上是利用财政与准财政工具，在基钦周期底部人为托举库存去化速度。2015–2018年棚改累计完成约1,500万套，对应PSL投放逾3万亿元，直接拉动三四线城市房价上涨30%–50%。</p>
+            <cite><a href="https://www.huxiu.com/article/2166603.html" target="_blank" rel="noopener">虎嗅网, 2023</a></cite>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">第四阶段</span>
+              <span class="phase-years">2016–2019</span>
+            </div>
+            <h4>再扩张与"房住不炒"的政策张力</h4>
+            <p>棚改成功去库存后叠加供给侧改革，市场重回上升通道。但"房住不炒"政策首次明确。补库在政策约束下呈现分化——一二线城市去化顺畅，三四线城市受益棚改余热。但全行业土地拍卖热情与新开工意愿再度高涨。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-contraction">
+              <span class="phase-tag">第五阶段</span>
+              <span class="phase-years">2020至今</span>
+            </div>
+            <h4>结构性崩塌、三道红线与史无前例的去库存压力</h4>
+            <p>2020年"三道红线"政策启动，2021年恒大危机爆发。2021年是三种力量同时触顶的历史节点：库存周期从补库转入主动去库存，固定投资进入深度出清，房地产长周期见顶回落。三周期共振向下造成了远比任何单一调整更为深重的冲击。</p>
+            <div class="phase-data">
+              <span>2024年开发投资 <strong>-10.6%</strong></span>
+              <span>新开工 <strong>-23.0%</strong></span>
+              <span>竣工 <strong>-27.7%</strong></span>
+              <span>销售面积 <strong>-12.9%</strong></span>
+              <span>待售面积 <strong>+10.6%</strong></span>
+            </div>
+            <cite><a href="https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958446.html" target="_blank" rel="noopener">国家统计局, 2025</a>；<a href="https://wallstreetcn.com/articles/3764387" target="_blank" rel="noopener">华尔街见闻, 2026</a></cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <h3>基钦周期阶段小结</h3>
+        <ul>
+          <li><strong>2000–2013 扩张期：</strong>新开工持续高于销售面积，累积库存不断上升。开工面积从374百万㎡增至2,012百万㎡。</li>
+          <li><strong>2014–2015 第一轮去库存：</strong>棚改货币化政策启动，去化周期短暂降至12个月以下。</li>
+          <li><strong>2016–2020 再扩张：</strong>开工维持在1,500–2,271百万㎡高位，但销售同步增长，市场暂时平衡。</li>
+          <li><strong>2021至今 结构性下行：</strong>自2022年起，年度新开工面积首次低于销售面积（开工&lt;销售），标志供给端快速萎缩。但因存量巨大，去化周期仍在高位。</li>
+          <li><strong>北京数据：</strong>2024年1月北京去化周期达28.5个月；远郊区域库存尤为集中。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Panel: Juglar -->
+    <section class="panel" id="panel-juglar">
+      <div class="panel-header">
+        <h2>朱格拉周期（Juglar Cycle）· 7-10年资本开支周期</h2>
+        <p class="panel-desc">固定资产投资、房地产投资、土地出让收入与利率变化反映的中周期波动。数据来源：国家统计局、财政部、中国人民银行。</p>
+      </div>
+
+      <!-- Theory Section -->
+      <div class="theory-section">
+        <button class="theory-toggle" aria-expanded="false">
+          <span class="theory-toggle-icon">▶</span>
+          <span>理论基础：什么是朱格拉周期？</span>
+        </button>
+        <div class="theory-content" hidden>
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>理论溯源</h4>
+              <p>朱格拉周期由法国经济学家克莱门特·朱格拉（Clément Juglar）于1862年在《论法国、英国和美国的商业危机》中首次系统阐述。通过对三国银行贴现率、黄金储备及价格序列的长期计量研究，发现工商业危机具有7–11年左右的内生周期性——核心驱动力是信贷扩张与固定资产投资的周期性波动。</p>
+              <p>熊彼特高度评价朱格拉是"现代商业周期理论的奠基人"，并提出三周期嵌套框架：一个康波（50–60年）包含约6个朱格拉，每个朱格拉又包含约3个基钦周期。</p>
+              <cite><a href="https://en.wikipedia.org/wiki/Juglar_cycle" target="_blank" rel="noopener">Wikipedia: Juglar Cycle</a>；<a href="https://www.jshet.net/old/annals/het47-50/4901/legrandandhagemann4901.pdf" target="_blank" rel="noopener">JSHet</a></cite>
+            </div>
+            <div class="theory-card">
+              <h4>核心机制</h4>
+              <p>朱格拉周期的核心是<strong>固定资本投资</strong>（设备、厂房、基础设施）的积累与更替周期，分为四阶段：</p>
+              <ol class="theory-steps">
+                <li><strong>繁荣期：</strong>信贷宽松，企业大规模扩产，投资与就业同步上行</li>
+                <li><strong>危机期：</strong>投资过热，利率上升，信贷收紧，回报率下降</li>
+                <li><strong>清算期：</strong>资产价格下跌，企业缩减投资，失业上升</li>
+                <li><strong>停滞期：</strong>旧设备折旧，产能出清，为下一轮扩张蓄能</li>
+              </ol>
+            </div>
+            <div class="theory-card">
+              <h4>中国特色：土地财政放大器</h4>
+              <p>中国特殊的<strong>土地财政制度</strong>（地方政府通过国有土地出让金为基建融资）高度放大了朱格拉周期的振幅。2010–2021年间，国有土地出让金从2.8万亿攀升至历史峰值8.5万亿，随后至2024年仅约4.87万亿，较峰值下降约43%。</p>
+              <cite><a href="https://finance.sina.cn/fund/sm/2024-08-29/detail-incmihka4159055.d.html?vt=4" target="_blank" rel="noopener">新浪财经, 2024</a></cite>
+            </div>
+          </div>
+          <div class="theory-indicators">
+            <h4>关键观测指标</h4>
+            <table class="theory-table">
+              <thead><tr><th>指标类别</th><th>代表性指标</th><th>周期含义</th></tr></thead>
+              <tbody>
+                <tr><td>资本支出</td><td>FAI增速、投资景气指数</td><td>周期扩张/收缩直接度量</td></tr>
+                <tr><td>设备更新</td><td>设备购置增速、工业企业ROA</td><td>朱格拉位置判断</td></tr>
+                <tr><td>信贷扩张</td><td>M2增速、企业中长期贷款</td><td>金融先行指标</td></tr>
+                <tr><td>利率水平</td><td>LPR、10年期国债收益率</td><td>周期阶段的利率映射</td></tr>
+                <tr><td>产能利用率</td><td>工业产能利用率（季度）</td><td>上行/下行临界点</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-container">
+          <canvas id="chart-juglar-fai"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-juglar-re"></canvas>
+        </div>
+      </div>
+      <div class="chart-row" style="margin-top:var(--space-6);">
+        <div class="chart-container">
+          <canvas id="chart-juglar-land"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-juglar-rates"></canvas>
+        </div>
+      </div>
+      <div class="chart-container chart-wide" style="margin-top:var(--space-6);">
+        <canvas id="chart-juglar-rotation"></canvas>
+      </div>
+
+      <!-- China Macro Correlation Analysis -->
+      <div class="analysis-section">
+        <h3>朱格拉周期与中国宏观经济关联分析</h3>
+        <div class="analysis-timeline">
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">第一轮</span>
+              <span class="phase-years">1981–1992</span>
+            </div>
+            <h4>市场化改革启动，工业投资初步扩张</h4>
+            <p>1981年工业经济责任制改革，市场化机制初步嵌入计划经济体制，带动固定资产投资从极低基数快速上升，这是第一次资本开支扩张。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-peak">
+              <span class="phase-tag">第二轮</span>
+              <span class="phase-years">1992–2001</span>
+            </div>
+            <h4>社会主义市场经济确立，高通胀与软着陆</h4>
+            <p>1992年十四大确立市场经济体制，配合南巡讲话，工业进入高速发展期。伴随严重通胀（1994年CPI高达24%）和随后紧缩，朱格拉周期完整演绎了繁荣→危机→清算三阶段。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">第三轮</span>
+              <span class="phase-years">2001–2008</span>
+            </div>
+            <h4>WTO入世与城镇化超级扩张</h4>
+            <p>入世叠加住房商品化改革，制造业大规模扩张，土地财政制度正式成型——"土地财政→基建投资→地价上涨→更多土地收入"的正反馈回路。2003–2007年FAI年均增速约26%，基准贷款利率于2007年达到7.47%的周期高点。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-contraction">
+              <span class="phase-tag">第四轮</span>
+              <span class="phase-years">2009–2015/16</span>
+            </div>
+            <h4>后GFC刺激、基建过热与产能出清</h4>
+            <p>4万亿刺激驱动基建扩张，但上行期仅约2年，随后进入漫长的下行出清——钢铁、水泥、电解铝等重工业严重过剩。供给侧改革（2015–2018年）是这轮朱格拉下行期的"去产能"政策应对。土地出让金从2008年约1万亿攀升至2021年峰值8.5万亿，增幅7.5倍。</p>
+            <cite><a href="https://finance.sina.cn/fund/sm/2024-08-29/detail-incmihka4159055.d.html?vt=4" target="_blank" rel="noopener">新浪财经, 2024</a></cite>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-policy">
+              <span class="phase-tag">第五轮</span>
+              <span class="phase-years">2024年起</span>
+            </div>
+            <h4>设备更新主导的新型制造业投资扩张</h4>
+            <p>2024年2月中央财经委第四次会议研究大规模设备更新，被解读为第五轮朱格拉启动信号。本轮主题与前几轮显著不同：<strong>房地产驱动让位于制造业升级</strong>，投资增量集中于新能源、AI算力、高端装备等新质生产力领域。</p>
+            <div class="phase-data">
+              <span>制造业投资增速 <strong>+9%–10%</strong></span>
+              <span>房地产投资 <strong>-10.6%</strong></span>
+              <span>土地出让收入 <strong>4.87万亿</strong>（降16%）</span>
+            </div>
+            <p style="margin-top:var(--space-3)">10年期国债收益率从2013年约4.8%持续下行至2025年末约1.8%，历史性低于美债逾200bp——朱格拉周期深度出清的财务信号。</p>
+            <cite><a href="https://pdf.dfcfw.com/pdf/H301_AP202402251623566749_1.pdf" target="_blank" rel="noopener">中国银河证券, 2024</a>；<a href="https://www.reuters.com/markets/rates-bonds/chinas-relentless-bond-rally-pushes-10-year-yield-below-2-lowest-record-2024-12-02/" target="_blank" rel="noopener">Reuters, 2024</a></cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <h3>朱格拉周期阶段小结</h3>
+        <ul>
+          <li><strong>第一轮 2000–2008：</strong>入世后出口/制造业繁荣驱动，FAI连续6年20%+增长，土地出让收入16倍增长。利率从5.85%升至7.47%。</li>
+          <li><strong>第二轮 2009–2014：</strong>四万亿刺激驱动，2009年FAI增速25.7%，房地产投资增速31.2%（2010），土地收入峰值8.7万亿（2021）。</li>
+          <li><strong>第三轮 2015–2025+：</strong>去杠杆→房地产去产能期。FAI增速降至个位数并于2025年首次转负(-3.8%)。5年期LPR从4.85%降至3.50%，利差压缩至50bp。</li>
+          <li><strong>"地产→制造"转换：</strong>2024年制造业FAI +9.2% vs 房地产 -10.6%。设备更新和城市更新投资远超传统地产。</li>
+          <li><strong>土地财政终结：</strong>土地出让收入从2021年峰值8.7万亿降至2025年约3.15万亿，降幅-64%。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Panel: Kondratiev -->
+    <section class="panel" id="panel-kondratiev">
+      <div class="panel-header">
+        <h2>康波周期（Kondratiev Cycle）· 50-60年长波周期</h2>
+        <p class="panel-desc">人口老龄化、全要素生产率（TFP）、信用扩张与AI技术革命。数据来源：NBS、世界银行、Penn World Table、WIPO。</p>
+      </div>
+
+      <!-- Theory Section -->
+      <div class="theory-section">
+        <button class="theory-toggle" aria-expanded="false">
+          <span class="theory-toggle-icon">▶</span>
+          <span>理论基础：什么是康波周期？</span>
+        </button>
+        <div class="theory-content" hidden>
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>理论溯源</h4>
+              <p>康波周期（K-Wave）由苏联经济学家尼古拉·康德拉季耶夫（Nikolai Kondratiev）于1925年首次系统阐述，基于对英、法、美等国近150年经济数据的深入分析，发现资本主义经济存在约50–60年一次的"长波"周期性运动。</p>
+              <p>康德拉季耶夫本人被苏联当局以"亲资本主义"罪名流放，1938年遇难。其理论被熊彼特继承和发扬，确立技术革命（"基本创新簇"）为核心驱动力，并提出"创造性毁灭"概念。</p>
+              <cite><a href="https://www.nature.com/articles/s41599-022-01434-8" target="_blank" rel="noopener">Nature, 2023</a>；<a href="https://en.wikipedia.org/wiki/Kondratiev_wave" target="_blank" rel="noopener">Wikipedia</a></cite>
+            </div>
+            <div class="theory-card">
+              <h4>四阶段长波机制</h4>
+              <ol class="theory-steps">
+                <li><strong>回升期（~15年）：</strong>新技术革命爆发，生产效率跃升，投资意愿强烈</li>
+                <li><strong>繁荣期（~10年）：</strong>技术红利充分释放，信贷大规模扩张，资产价格加速上行</li>
+                <li><strong>衰退期（~7–10年）：</strong>技术红利边际递减，债务积累至高位</li>
+                <li><strong>萧条期（~10年）：</strong>旧范式全面出清，债务去杠杆，新技术在萧条中孕育</li>
+              </ol>
+            </div>
+            <div class="theory-card">
+              <h4>五次历史康波</h4>
+              <table class="theory-table compact">
+                <thead><tr><th>康波</th><th>时间</th><th>技术主题</th></tr></thead>
+                <tbody>
+                  <tr><td>第一次</td><td>1780–1840</td><td>工业革命·蒸汽机</td></tr>
+                  <tr><td>第二次</td><td>1840–1890</td><td>铁路与钢铁时代</td></tr>
+                  <tr><td>第三次</td><td>1890–1940</td><td>电力·重化工业</td></tr>
+                  <tr><td>第四次</td><td>1940–1990</td><td>汽车·石油·大规模生产</td></tr>
+                  <tr><td>第五次</td><td>1991–~2026</td><td>信息技术·互联网</td></tr>
+                  <tr class="highlight-row"><td>第六次</td><td>~2025–2080</td><td>AI·新能源·生物技术</td></tr>
+                </tbody>
+              </table>
+              <cite><a href="https://en.wikipedia.org/wiki/Kondratiev_wave" target="_blank" rel="noopener">Wikipedia</a>；<a href="http://www.360doc.com/content/25/0221/23/21556566_1147327229.shtml" target="_blank" rel="noopener">360Doc, 2025</a></cite>
+            </div>
+          </div>
+          <div class="theory-card" style="margin-top:var(--space-4)">
+            <h4>人口结构与康波的共振</h4>
+            <p>50–60年的康波周期与人类两代人的生命消费周期高度吻合——第一代人平均27岁首次置业、42岁改善置业，消费高峰约在46岁。当人口整体进入老龄化收缩阶段时，总量需求必然出现结构性下行，约20–25年的房地产大周期叠加，大体构成一个康波。周金涛曾据此精准预判中国房地产2014年见顶和2021年超级顶部等重大转折点。</p>
+            <cite><a href="https://www.sina.cn/news/detail/5276782464863375.html" target="_blank" rel="noopener">新浪新闻, 2026</a></cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-container">
+          <canvas id="chart-kondratiev-pop"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-kondratiev-aging"></canvas>
+        </div>
+      </div>
+      <div class="chart-row" style="margin-top:var(--space-6);">
+        <div class="chart-container">
+          <canvas id="chart-kondratiev-rd"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-kondratiev-credit"></canvas>
+        </div>
+      </div>
+      <div class="chart-container chart-wide" style="margin-top:var(--space-6);">
+        <canvas id="chart-kondratiev-bond"></canvas>
+      </div>
+
+      <!-- China Macro Correlation Analysis -->
+      <div class="analysis-section">
+        <h3>康波周期与中国宏观经济关联分析</h3>
+        <div class="analysis-timeline">
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">融入期</span>
+              <span class="phase-years">1978–1990</span>
+            </div>
+            <h4>在第四次康波成熟期融入世界经济</h4>
+            <p>1978年改革开放恰好对应第四次康波（汽车·石油时代）的成熟晚期。中国以劳动力密集型出口制造业融入全球产业链，本质上是以极低要素成本嫁接了当时仍处于扩张期的第四次康波产业体系。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-expansion">
+              <span class="phase-tag">黄金期</span>
+              <span class="phase-years">1991–2008</span>
+            </div>
+            <h4>人口红利与第五次康波共振的30年</h4>
+            <p>1991年前后全球进入第五次康波（信息技术）回升期，中国入市时机恰好对上全球长波上升窗口。劳动年龄人口比重达峰值，制造业成本优势驱动出口爆发式增长。<strong>2013年劳动年龄人口达历史峰值约9.3亿人</strong>，此后绝对数量持续下降——这是中国长期增长潜力下行的核心依据。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-peak">
+              <span class="phase-tag">转折点</span>
+              <span class="phase-years">2008</span>
+            </div>
+            <h4>GFC：第五次康波的决定性转折</h4>
+            <p>2008年全球金融危机是第五次康波由繁荣期向衰退期转换的标志性事件。中国以4万亿刺激强行延续了一个"人工繁荣期"，本质上是用信贷扩张推迟了康波调整的到来，代价是大幅加重了债务积累。</p>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-contraction">
+              <span class="phase-tag">衰退期</span>
+              <span class="phase-years">2010–2025</span>
+            </div>
+            <h4>TFP减速与人口见顶</h4>
+            <p>2008年后TFP增速持续放缓——第五次康波技术红利边际递减。中国人口于<strong>2021年达14.12亿峰值</strong>后持续负增长。2025年出生率跌至5.63‰，新生儿仅792万，总和生育率约0.97，人口峰值比预测提前8年。20–50岁主力置业人群规模于2013年已达峰值，房地产大开发时代从人口底层逻辑看已不可逆转地走向终结。</p>
+            <cite><a href="https://www.thinkchina.sg/society/chinas-population-turn-start-long-term-decline" target="_blank" rel="noopener">Think China, 2026</a>；<a href="https://app.dahecube.com/nweb/news/20251222/257045ncbf9d728abb.htm" target="_blank" rel="noopener">任泽平, 2025</a></cite>
+          </div>
+          <div class="analysis-phase">
+            <div class="phase-header phase-policy">
+              <span class="phase-tag">萌芽期</span>
+              <span class="phase-years">2025–</span>
+            </div>
+            <h4>AI/数字经济：第六次康波的中国机会</h4>
+            <p>2026年被多家机构标注为第六次康波回升期开始的时间窗口。AI、新能源与生物技术被认为是"技术三角"。中国在新能源产业链上的全球领先地位，使其有望在第六次康波中占据显著有利位置，与第五次康波中"迟到者"角色形成鲜明对比。</p>
+            <cite><a href="https://caifuhao.eastmoney.com/news/20260103184611386422870" target="_blank" rel="noopener">东方财富, 2026</a></cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <h3>康波周期阶段小结</h3>
+        <ul>
+          <li><strong>上升波 1978–2008：</strong>人口红利释放（劳动年龄人口比例74.47%峰值），TFP年均增长2.8%，M2年增长20%+。</li>
+          <li><strong>下降波过渡 2008–2022：</strong>TFP降至0.7%，劳动年龄人口占比下降，M2/GDP超200%（过度金融化），10年期国债收益率趋势性下行。</li>
+          <li><strong>谷底/新波萌芽 2022–2030：</strong>人口绝对值开始下降（2022年首次减少），2025年出生仅792万（建国以来最低）。但R&D/GDP首超OECD均值（2.80%），专利申请近200万件/年。</li>
+          <li><strong>北京人口：</strong>2017年设定2300万人口上限，当前约2180万，预计2035年维持在2100-2200万。65岁以上人口比例已超20%。</li>
+          <li><strong>长期利率下行：</strong>10年期国债从2007年4.8%降至2025年1月1.60%，降幅约320bp，反映通缩压力与有效需求不足。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Panel: Outlook / 形势研判 -->
+    <section class="panel" id="panel-outlook">
+      <div class="panel-header">
+        <h2>形势研判 · 三周期叠加视角的启示</h2>
+        <p class="panel-desc">从基钦（短期）、朱格拉（中期）、康波（长期）三个时间维度，研判中国及北京房地产发展的历史阶段与未来趋势。</p>
+      </div>
+
+      <!-- 2021 Convergence -->
+      <div class="outlook-hero">
+        <div class="outlook-hero-inner">
+          <h3>2021年：三周期共振向下的历史拐点</h3>
+          <p>2021年成为中国经济和房地产的决定性转折，三个周期几乎同时触及顶部：</p>
+          <div class="convergence-grid">
+            <div class="convergence-card conv-kitchin">
+              <div class="conv-icon">K</div>
+              <h4>基钦周期</h4>
+              <p>疫情后补库脉冲冲高，真实需求未跟进。2021年下半年主动去库存与"三道红线"叠加。</p>
+            </div>
+            <div class="convergence-card conv-juglar">
+              <div class="conv-icon">J</div>
+              <h4>朱格拉周期</h4>
+              <p>土地出让金达历史峰值8.5万亿，商品房销售额历史最高。固定资产投资景气随后迅速下行。</p>
+            </div>
+            <div class="convergence-card conv-kondratiev">
+              <div class="conv-icon">W</div>
+              <h4>康波周期</h4>
+              <p>第五次康波（信息技术）2008年后已进入衰退→萧条。中国人口2021年达峰，加速老龄化。</p>
+            </div>
+          </div>
+          <p class="outlook-emphasis">三周期同时向下，正是造成本轮调整远比过去任何一次更深、更长的根本原因——不是普通库存周期调整，也不仅是设备投资出清，而是半个世纪尺度的技术-人口-信贷长波结构性转换。</p>
+        </div>
+      </div>
+
+      <!-- Japan Comparison -->
+      <div class="outlook-section">
+        <h3>历史镜鉴：日本1990年的比较</h3>
+        <p>与中国2021年最具可比性的历史案例是日本1990年的三周期共振崩塌——股市下跌约80%，房价长期回调约40%，进入"失去的三十年"。</p>
+        <table class="comparison-table">
+          <thead><tr><th>维度</th><th>日本（1990年前后）</th><th>中国（2021年后）</th></tr></thead>
+          <tbody>
+            <tr><td>城镇化率</td><td>~77%（接近饱和）</td><td>~67%（仍有提升空间）</td></tr>
+            <tr><td>人口结构</td><td>老龄化已深化</td><td>老龄化快速加速，但仍有存量</td></tr>
+            <tr><td>政策工具</td><td>利率为主，财政滞后</td><td>财政+货币+产业多工具联动</td></tr>
+            <tr><td>制造业基础</td><td>出口高度发达但转移加速</td><td>全产业链优势仍强</td></tr>
+            <tr><td>外部环境</td><td>日元升值，广场协议压制</td><td>贸易摩擦，需求外部支撑受限</td></tr>
+            <tr><td>政府负债</td><td>财政空间较大但反应偏慢</td><td>中央债务率尚可，地方风险较大</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">中国的城镇化缺口（约10–15个百分点）和制造业转型提供了日本所不具备的韧性，但老龄化加速与土地财政终结带来的长期压力不容低估。<a href="https://pdf.dfcfw.com/pdf/H3_AP202512271809094203_1.pdf" target="_blank" rel="noopener">（中指研究院）</a></p>
+      </div>
+
+      <!-- Three Horizons -->
+      <div class="outlook-section">
+        <h3>三个时间维度的研判</h3>
+        <div class="horizon-grid">
+          <div class="horizon-card horizon-short">
+            <div class="horizon-header">
+              <span class="horizon-badge short">短期</span>
+              <span class="horizon-range">1–3年</span>
+            </div>
+            <h4>基钦视角：去库存深化，但供给端收缩蓄势</h4>
+            <p>2024年全国新开工仅约7.39亿㎡（同比-23%），创2010年以来新低。新开工的持续萎缩意味着2–3年后竣工供给将大幅收缩。</p>
+            <p>按正常施工周期推算，若销售能维持稳定，待售库存有望于<strong>2026–2027年前后</strong>开始进入"被动去库→主动补库"切换阶段。</p>
+            <p>2025年中央经济工作会议将"止跌回稳"确定为核心目标。但房企库存跌价拨备率已接近5%，竣工现房库存比例攀升至历史高位26.9%。</p>
+            <cite><a href="https://www.yicaiglobal.com/news/chinas-declining-real-estate-investment-is-result-of-destocking-efforts-report-says" target="_blank" rel="noopener">第一财经</a>；<a href="https://www.moomoo.com/news/post/58792571/cric-real-estate-total-inventory-of-real-estate-enterprises-declines" target="_blank" rel="noopener">CRIC研究</a></cite>
+          </div>
+          <div class="horizon-card horizon-mid">
+            <div class="horizon-header">
+              <span class="horizon-badge mid">中期</span>
+              <span class="horizon-range">3–7年</span>
+            </div>
+            <h4>朱格拉视角：从房地产转向制造业的资本再配置</h4>
+            <p>最根本的中期含义：<strong>资本从房地产流向制造业升级、数字基础设施和新能源体系</strong>。2025年房地产投资同比-17.2%，而制造业利润同比+5%。</p>
+            <p><strong>土地财政的系统性终结</strong>是核心财政命题：</p>
+            <ul>
+              <li>土地出让金从2021年峰值8.5万亿降至2024年4.87万亿（-43%），贡献率从43%降至26.6%</li>
+              <li>未来5–7年地方政府将以消费税改革、房产税等替代土地财政</li>
+            </ul>
+            <cite><a href="https://www.bjreview.com/Opinion/Voice/202603/t20260306_800432154.html" target="_blank" rel="noopener">Beijing Review, 2026</a></cite>
+          </div>
+          <div class="horizon-card horizon-long">
+            <div class="horizon-header">
+              <span class="horizon-badge long">长期</span>
+              <span class="horizon-range">10–30年</span>
+            </div>
+            <h4>康波视角：住房需求的结构性萎缩</h4>
+            <p>从50–60年超长周期视角看，住房需求已不可逆转地从<strong>增量扩张时代</strong>进入<strong>存量主导时代</strong>：</p>
+            <ul>
+              <li>联合国预测中国人口2050年降至~13.1亿，2100年跌破8亿</li>
+              <li>20–50岁置业主力人群2013年已见顶，此后长期负增长</li>
+              <li>城镇化率预测2040年约78.6%，增速大幅放缓</li>
+            </ul>
+            <p>2026–2030年年均新建住房需求约7–8亿㎡，2030年后进入趋势性下行。"好房子"替代"新房子"的范式转换将主导市场。</p>
+            <cite><a href="https://pdf.dfcfw.com/pdf/H3_AP202512271809094203_1.pdf" target="_blank" rel="noopener">中指研究院, 2025</a></cite>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beijing Specific -->
+      <div class="outlook-section">
+        <h3>对北京市的特殊意义</h3>
+        <div class="beijing-grid">
+          <div class="beijing-card">
+            <div class="beijing-icon">👥</div>
+            <h4>人口上限与老龄化</h4>
+            <p>北京设定2300万常住人口上限，核心区新增住宅用地供应极为有限。60岁以上老年人口占比已超22%，预计"十五五"期间65岁以上将突破20%深度老龄化门槛。住房需求逐渐从扩面转向适老化改造。</p>
+          </div>
+          <div class="beijing-card">
+            <div class="beijing-icon">📊</div>
+            <h4>核心区与外围区分化</h4>
+            <p><strong>核心区</strong>（东西城、海淀、朝阳）供给受限于历史保护和容积率管控，需求受益于首都功能集聚与高净值人群流入，长期持有价值不变。<strong>外围区</strong>（通州、房山、大兴）供应量大，去化周期较长，但通州因城市副中心定位具有政策特殊价值。</p>
+          </div>
+          <div class="beijing-card">
+            <div class="beijing-icon">🔄</div>
+            <h4>城市更新替代新建</h4>
+            <p>北京已从大规模新建转向城市更新主导。老旧小区改造、危旧楼改建等政策正走向规模实施，预计2025–2030年全国城市更新投资约16万亿元。从朱格拉周期角度，城市更新是旧资本向新资本形态的再投资。</p>
+          </div>
+          <div class="beijing-card">
+            <div class="beijing-icon">🚄</div>
+            <h4>京津冀一体化</h4>
+            <p>京津冀协同基础设施投资（高铁、城际轨道）已进入收益释放期，将推动区域二级城市住房估值修复。雄安新区住宅政策松绑与人口导入，或将成为下一轮基钦补库的区域先行指标。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Questions -->
+      <div class="outlook-section">
+        <h3>四大关键问题研判</h3>
+        <div class="questions-grid">
+          <div class="question-card">
+            <div class="question-number">Q1</div>
+            <h4>基钦周期供给侧低谷何时到来？</h4>
+            <p>2024年新开工仅7.4亿㎡（-23%），将导致2026–2027年竣工供给大幅减少。基钦周期供给端的"被动去库"有望在<strong>2026年底–2027年初触底</strong>。若需求侧政策持续释放，市场存在"被动去库→主动补库"切换的技术条件，但绝非全面复苏，而是结构性、局部性的边际改善。</p>
+          </div>
+          <div class="question-card">
+            <div class="question-number">Q2</div>
+            <h4>当前朱格拉周期谷底是否为改革开放以来最深？</h4>
+            <p><strong>答案倾向于"是"。</strong>土地财政模式的系统性崩塌（而非单纯房地产调整）是本轮最大差异——77家房企违约、28家退市，利率降至历史最低。但谷底也意味着制造业设备更新、AI算力投资、新能源基础设施三大方向的积累正在进行。</p>
+          </div>
+          <div class="question-card">
+            <div class="question-number">Q3</div>
+            <h4>AI/科技投资能否替代房地产驱动增长？</h4>
+            <p>短中期难以完全替代，但可以对冲。房地产+建筑业曾占GDP的25%–30%，即便AI等制造业投资保持10%增速，所填补缺口约为房地产下降量的50%–70%。但从康波视角看，AI的复利效应将在5–10年维度上重塑增长引擎。</p>
+            <cite><a href="https://www.nature.com/articles/s41599-022-01434-8" target="_blank" rel="noopener">Nature, 2023</a></cite>
+          </div>
+          <div class="question-card">
+            <div class="question-number">Q4</div>
+            <h4>政策启示</h4>
+            <div class="policy-items">
+              <div class="policy-item">
+                <span class="policy-priority high">极高优先级</span>
+                <strong>财税体系重构：</strong>推进消费税归地方、稳步推进房产税、建立央地财权事权再匹配
+              </div>
+              <div class="policy-item">
+                <span class="policy-priority high">极高优先级</span>
+                <strong>科技与AI投资：</strong>围绕第六次康波核心技术加大战略投入，维持TFP增速
+              </div>
+              <div class="policy-item">
+                <span class="policy-priority medium">高优先级</span>
+                <strong>人口政策：</strong>生育补贴、延长产假等效果有5–10年滞后，需系统化覆盖托育教育
+              </div>
+              <div class="policy-item">
+                <span class="policy-priority medium">高优先级</span>
+                <strong>房地产软着陆：</strong>聚焦"去库存+控增量"，推进保障房与租售并举新模式
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Positioning -->
+      <div class="insight-box outlook-conclusion">
+        <h3>三周期叠加框架下的历史定位</h3>
+        <ul>
+          <li><strong>基钦层面（3–5年）：</strong>我们正处于去库存周期的深化期，供给端收缩效应将在2026–2027年间形成有利支撑，为下一轮局部补库奠定基础。</li>
+          <li><strong>朱格拉层面（7–11年）：</strong>房地产与土地财政主导的第四轮朱格拉周期已在深度出清，以制造业升级、AI算力和新能源为驱动的第五轮朱格拉正在萌芽，2025–2028年是关键的周期切换窗口。</li>
+          <li><strong>康波层面（50–60年）：</strong>第五次康波萧条期接近尾声，第六次康波回升期在技术层面已可见端倪。中国面临的历史机遇是：以新质生产力为抓手，争取在第六次康波中成为全球领跑者之一。</li>
+          <li><strong>综合判断：</strong>三周期叠加共振向下制造了2021–2026年中国房地产史上最深重的调整；而三周期的错位复苏，将在未来数年内为中国经济提供来自不同层次的阶段性支撑力量。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Timeline of Key Events -->
+    <section class="timeline-section">
+      <h2>重要政策与事件时间线</h2>
+      <div class="timeline">
+        <div class="timeline-item" data-year="1998"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">1998</span><p>住房商品化改革启动</p></div></div>
+        <div class="timeline-item" data-year="2001"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2001</span><p>中国加入WTO，制造业繁荣开启</p></div></div>
+        <div class="timeline-item" data-year="2008"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2008</span><p>全球金融危机 → 四万亿刺激</p></div></div>
+        <div class="timeline-item" data-year="2014"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2014</span><p>第一轮全国去库存运动</p></div></div>
+        <div class="timeline-item" data-year="2015"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2015</span><p>棚改货币化政策 · 基准利率降至4.35%</p></div></div>
+        <div class="timeline-item" data-year="2020"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2020</span><p>"三道红线"去杠杆政策</p></div></div>
+        <div class="timeline-item" data-year="2021"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2021</span><p>恒大危机 · 人口达峰14.12亿 · 土地收入峰值8.7万亿</p></div></div>
+        <div class="timeline-item" data-year="2022"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2022</span><p>人口首次负增长 · 保交楼政策</p></div></div>
+        <div class="timeline-item" data-year="2024"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2024</span><p>"517新政"首付降至15% · 去化周期峰值28.9月</p></div></div>
+        <div class="timeline-item" data-year="2025"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-year">2025</span><p>FAI首次负增长-3.8% · 出生人口792万（建国以来最低）</p></div></div>
+      </div>
+    </section>
+
+    <!-- Data Sources -->
+    <section class="sources-section">
+      <h2>数据来源 Data Sources</h2>
+      <div class="source-grid">
+        <div class="source-item">
+          <strong>国家统计局 NBS</strong>
+          <p>新开工、竣工、销售面积、FAI、房地产投资、人口、R&D</p>
+        </div>
+        <div class="source-item">
+          <strong>易居研究院 / 克而瑞 CRIC</strong>
+          <p>去化周期（存销比）数据 · 100城/50城监测</p>
+        </div>
+        <div class="source-item">
+          <strong>中国人民银行 PBOC</strong>
+          <p>LPR利率、M2货币供给、社会融资规模</p>
+        </div>
+        <div class="source-item">
+          <strong>财政部 MOF</strong>
+          <p>国有土地出让收入</p>
+        </div>
+        <div class="source-item">
+          <strong>World Bank / FRED / UN WPP</strong>
+          <p>人口预测、老龄化比例、抚养比</p>
+        </div>
+        <div class="source-item">
+          <strong>Penn World Table / Conference Board</strong>
+          <p>全要素生产率（TFP）</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>本页面基于公开数据编制，仅供研究参考，不构成投资建议。</p>
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
