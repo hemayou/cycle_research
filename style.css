@@ -834,6 +834,272 @@ footer a {
 }
 
 /* ========== Responsive ========== */
+/* ========== Introduction Panel ========== */
+.intro-hero {
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-8);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.intro-hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--color-kondratiev-bg) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+  pointer-events: none;
+}
+.intro-overline {
+  font-size: var(--text-xs); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+.intro-title {
+  font-size: var(--text-xl); font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: var(--space-4);
+  max-width: 40ch;
+}
+.intro-lead {
+  font-size: var(--text-base); color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 65ch;
+}
+
+.intro-section {
+  margin-bottom: var(--space-8);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.intro-section-header {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-divider);
+}
+.intro-section-num {
+  font-family: var(--font-display);
+  font-size: var(--text-lg); font-weight: 700;
+  color: var(--color-primary);
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.intro-section-header h3 {
+  font-size: var(--text-base); font-weight: 700;
+  line-height: 1.4;
+}
+.intro-content {
+  padding: var(--space-6);
+}
+.intro-content p {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.9;
+  margin-bottom: var(--space-3);
+}
+.intro-content p strong {
+  color: var(--color-text);
+}
+.intro-content cite {
+  display: block;
+  font-size: 0.7rem; font-style: normal;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+}
+.intro-content cite a { color: var(--color-text-faint); text-decoration: underline; }
+.intro-content cite a:hover { color: var(--color-primary); }
+.intro-question {
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+  color: var(--color-text) !important;
+  margin-top: var(--space-5) !important;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  line-height: 1.7 !important;
+}
+
+/* Intro Data Grid */
+.intro-data-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.intro-data-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+}
+.intro-data-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg); font-weight: 700;
+  color: var(--color-accent-red);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+.intro-data-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.intro-data-label small {
+  display: block;
+  color: var(--color-text-faint);
+  font-size: 0.65rem;
+  margin-top: 2px;
+}
+
+/* Intro Framework Grid */
+.intro-framework-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+.intro-fw-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border-top: 3px solid;
+  position: relative;
+}
+.fw-kitchin { border-top-color: var(--color-kitchin); }
+.fw-juglar { border-top-color: var(--color-juglar); }
+.fw-kondratiev { border-top-color: var(--color-kondratiev); }
+.fw-icon {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.85rem; font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.fw-kitchin .fw-icon { background: var(--color-kitchin-bg); color: var(--color-kitchin); }
+.fw-juglar .fw-icon { background: var(--color-juglar-bg); color: var(--color-juglar); }
+.fw-kondratiev .fw-icon { background: var(--color-kondratiev-bg); color: var(--color-kondratiev); }
+.fw-period {
+  font-family: var(--font-display);
+  font-size: 0.65rem; font-weight: 600;
+  color: var(--color-text-faint);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+.intro-fw-card h4 {
+  font-size: var(--text-sm); font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.intro-fw-card p {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  line-height: 1.8;
+}
+.intro-fw-card p strong {
+  color: var(--color-text);
+}
+
+/* Intro Insights Grid */
+.intro-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+.intro-insight-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.insight-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-2);
+}
+.intro-insight-card h4 {
+  font-size: var(--text-sm); font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.intro-insight-card p {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  line-height: 1.8;
+}
+.intro-insight-card p strong {
+  color: var(--color-text);
+}
+
+/* Intro Roadmap */
+.intro-roadmap {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+.intro-roadmap > h4 {
+  font-size: var(--text-sm); font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+.intro-roadmap > p {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+.roadmap-steps {
+  display: flex; flex-direction: column;
+  gap: var(--space-2);
+}
+.roadmap-step {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-interactive), border-color var(--transition-interactive);
+}
+.roadmap-step:hover {
+  background: var(--color-surface-offset);
+  border-color: var(--color-primary);
+}
+.roadmap-num {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 0.75rem; font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.roadmap-step strong {
+  font-size: var(--text-sm);
+  display: block;
+  margin-bottom: 2px;
+}
+.roadmap-step p {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Intro tab style */
+.cycle-tab[data-cycle="intro"] .tab-badge {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* ========== Responsive ========== */
 @media (max-width: 768px) {
   .kpi-grid { grid-template-columns: 1fr; }
   .chart-row { grid-template-columns: 1fr; }
@@ -848,4 +1114,9 @@ footer a {
   .beijing-grid { grid-template-columns: 1fr; }
   .questions-grid { grid-template-columns: 1fr; }
   .outlook-hero { padding: var(--space-5); }
+  .intro-hero { padding: var(--space-6) var(--space-5); }
+  .intro-data-grid { grid-template-columns: repeat(2, 1fr); }
+  .intro-framework-grid { grid-template-columns: 1fr; }
+  .intro-insights-grid { grid-template-columns: 1fr; }
+  .intro-section-header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 }

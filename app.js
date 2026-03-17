@@ -171,7 +171,7 @@ function rebuildVisibleCharts() {
   else if (id === 'kitchin') buildKitchin();
   else if (id === 'juglar') buildJuglar();
   else if (id === 'kondratiev') buildKondratiev();
-  // outlook panel has no charts
+  // intro and outlook panels have no charts
 }
 
 // ── BUILD: Overview ──
